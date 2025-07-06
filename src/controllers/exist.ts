@@ -1,32 +1,22 @@
 import { Elysia, t } from "elysia";
-import { db } from "../db";
-import { users } from "../db/schema";
-import { eq } from "drizzle-orm";
 
-export const existController = new Elysia().post(
+export const existController = new Elysia().get(
   "/exist",
-  async ({ body: { email } }) => {
-    const user = await db
-      .select()
-      .from(users)
-      .where(eq(users.email, email as string))
-      .limit(1);
-
+  async () => {
     return {
-      exist: user.length > 0,
+      message: "шок",
+      status: "ok"
     };
   },
   {
-    body: t.Object({
-      email: t.String(),
-    }),
     response: {
       "200": t.Object({
-        exist: t.Boolean(),
+        message: t.String(),
+        status: t.String(),
       }),
     },
     detail: {
-      summary: "Check if user exists",
+      summary: "Check if service exists",
     },
   }
 );
