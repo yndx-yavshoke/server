@@ -46,3 +46,7 @@ ssl/
 
 # Misc
 .DS_Store
+
+
+tests_api/__pycache__/
+tests_api/.pytest_cache/
