@@ -1,91 +1,59 @@
-# 🚀 Elysia Server
+# Проект Frontend-тестов
 
-## 🔧 Требования
+Этот проект содержит фронтенд-тесты для приложения, а также фикстуры, моки и конфигурации для отчетов.
 
-Перед началом работы убедитесь, что у вас установлены:
+## Структура проекта
 
-- **Docker** (версия 20.0 или выше)
-- **Docker Compose** (версия 2.0 или выше)
-- **Git** (для клонирования репозитория)
+- **fe-tests/**: Основная директория для фронтенд-тестов.
+  - **fe-tests/fixtures/**: Содержит фикстуры для тестов и файл `index.ts`.
+  - **fe-tests/tests/**: Содержит файлы тестов.
+    - **fe-tests/tests/setup/**: Содержит файл авторизации и `.json` файл для конфигурации авторизации.
+  - **fe-tests/mocks/**: Содержит мок-данные в файле `mocks.ts`.
 
-### Проверка установки Docker
+## Настройка тестов
 
-```bash
-docker --version
-docker-compose --version
-```
+- **HTML Reporter**: Интегрирован с Allure-Playwright и HTML-Reporter для генерации отчетов по тестам.
+- **Отчеты**: Отчеты по тестам доступны по [ссылке на Яндекс.Диск](https://disk.yandex.com/d/random-link-placeholder).
 
-## 🚀 Быстрый старт
+## Инструкции по настройке
 
-### 1. Клонирование репозитория
+1. Установите зависимости:
+   ```bash
+   npm install
+   ```
 
-```bash
-git clone https://github.com/yndx-yavshoke/server
-cd server
-```
+2. Запустите тесты:
+   ```bash
+   npx playwright test --ui
+   ```
 
-### 2. Настройка переменных окружения
+## Запуск тестов
 
-Создайте файл `.env` в корневой директории проекта:
+- Для запуска всех тестов:
+  ```bash
+  npx playwright test --ui
+  ```
 
-```bash
-cp .env.example .env  # если есть .env.example
-# или создайте .env файл вручную
-```
+- Для запуска конкретных тестов укажите файл или директорию:
+  ```bash
+  npx playwright test fe-tests/tests/<test-file> --ui
+  ```
 
-### 3. Запуск сервиса
+## Генерация отчетов
 
-**Для Unix/Linux/macOS:**
-```bash
-chmod +x run-unix.sh
-./run-unix.sh
-```
+- Для создания HTML-отчета:
+  ```bash
+  npx serve html-report
+  ```
 
-**Для Windows (PowerShell):**
-```powershell
-.\run-windows.ps1
-```
+- Для создания Allure-отчета:
+  ```bash
+  allure serve allure-results
+  ```
 
-### 4. Проверка работы
+Отчеты доступны по [ссылке на Яндекс.Диск](https://disk.yandex.com/d/random-link-placeholder).
 
-После запуска сервис будет доступен по адресу:
-- **Основное API:** http://localhost:3000
-- **Swagger документация:** http://localhost:3000/swagger
+## Примечания
 
-## 🏃‍♂️ Запуск сервиса
-
-### Автоматический запуск (рекомендуется)
-
-Проект включает готовые скрипты для запуска:
-
-**Unix/Linux/macOS:**
-```bash
-./run-unix.sh up        # Запуск сервисов (по умолчанию)
-./run-unix.sh down      # Остановка сервисов
-./run-unix.sh logs      # Просмотр логов
-./run-unix.sh build     # Пересборка образов
-./run-unix.sh restart   # Перезапуск сервисов
-./run-unix.sh ps        # Список запущенных сервисов
-./run-unix.sh clean     # Полная очистка (контейнеры, сети, тома)
-```
-
-**Windows PowerShell:**
-```powershell
-.\run-windows.ps1 -Help # Справка по опциям
-```
-
-### Ручной запуск через Docker Compose
-
-```bash
-# Запуск в фоновом режиме
-docker-compose up -d
-
-# Запуск с пересборкой образов
-docker-compose up -d --build
-
-# Просмотр логов
-docker-compose logs -f
-
-# Остановка сервисов
-docker-compose down
-```
+- Убедитесь, что файл `.json` для авторизации в `fe-tests/tests/setup` настроен корректно перед запуском тестов.
+- Мок-данные в `fe-tests/mocks/mocks.ts` можно настроить по необходимости.
