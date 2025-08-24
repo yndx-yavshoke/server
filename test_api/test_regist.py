@@ -1,53 +1,59 @@
 import requests
-import uuid
 import random
-import string
+from test_api.utils.URL import register_url
+from test_api.utils.data_generator import generate_unique_email, generate_random_string
 
-#Успешная регистрация нового пользователя
+# Успешная регистрация нового пользователя
 def test_regist_success():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"{uuid.uuid4().hex[:8]}@gmail.com"
+    unique_email = generate_unique_email(prefix="", domain="gmail.com")
+    password = generate_random_string(10)
+    
     register_payload = {
         "email": unique_email,
-        "password": "1234567",
+        "password": password,
         "age": random.randint(0, 99)
     }
     register_response = requests.post(register_url, json=register_payload)
     assert register_response.status_code in [200, 201]
 
-
-#Повторная регистрация
+# Попытка повторной регистрации
 def test_regist_again():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"{uuid.uuid4().hex[:8]}@gmail.com"
+    unique_email = generate_unique_email(prefix="", domain="gmail.com")
+    password = generate_random_string(10)
+    
     register_payload = {
         "email": unique_email,
-        "password": "1234567",
+        "password": password,
         "age": random.randint(0, 99)
     }
     register_response = requests.post(register_url, json=register_payload)
     register_response_again = requests.post(register_url, json=register_payload)
     assert register_response_again.status_code in [422, 400]
 
-#Регистрация с длинным email
+# Попытка регистрации с длинным email
 def test_regist_long_email():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"{uuid.uuid4().hex[:8]*50}@gmail.com"
+
+    long_local_part = generate_random_string(300)  
+    long_email = f"{long_local_part}@gmail.com"
+    password = generate_random_string(10)
+    
     register_payload = {
-        "email": unique_email,
-        "password": "1234567",
+        "email": long_email,
+        "password": password,
         "age": random.randint(0, 99)
     }
     register_response = requests.post(register_url, json=register_payload)
     assert register_response.status_code == 422
 
-#Регистрация email без домена
-def test_regist_email_no_domen():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"{uuid.uuid4().hex[:8]}"
+# Попытка регистрации с email без домена
+def test_regist_email_no_domain():
+   
+    local_part = generate_random_string(10)  
+    password = generate_random_string(10)
+    
     register_payload = {
-        "email": unique_email,
-        "password": "1234567",
+        "email": local_part, 
+        "password": password,
         "age": random.randint(0, 99)
     }
     register_response = requests.post(register_url, json=register_payload)

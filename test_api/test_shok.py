@@ -1,40 +1,42 @@
 import requests
-import uuid
 import random
+from test_api.utils.URL import register_url, exist_url
+from test_api.utils.data_generator import generate_unique_email, generate_random_string
 
-#Пользователь в ШОКе
+# Проверка, что пользователь в ШОКе
 def test_exist_user():
-    url = "http://localhost:3000/auth/register"
-    unique_email = f"user_{uuid.uuid4().hex[:8]}@gmail.com"
+    unique_email = generate_unique_email(prefix="user", domain="gmail.com")
+    password = generate_random_string(10)
     unique_age = random.randint(0, 99)
-    payload = {
+    
+    register_payload = {
         "email": unique_email,
-        "password": "1234567",
+        "password": password,
         "age": unique_age
     }
-    response = requests.post(url, json=payload)
+    register_response = requests.post(register_url, json=register_payload)
+    assert register_response.status_code in [200, 201]
 
-    url = "http://localhost:3000/exist"
-    payload = {
-        "email":  unique_email
+    exist_payload = {
+        "email": unique_email
     }
-    response = requests.post(url, json=payload)
-    assert response.status_code == 200
+    exist_response = requests.post(exist_url, json=exist_payload)
+    assert exist_response.status_code == 200
 
-    data = response.json()
+    data = exist_response.json()
     assert "exist" in data
     assert data["exist"] is True
 
-
-#Пользователь не в ШОКе
+# Проверка, что пользователь не в ШОКе
 def test_not_exist_user():
-    url = "http://localhost:3000/exist"
-    payload = {
-        "email": "newuser@gmail.com"
+    non_existent_email = generate_unique_email(prefix="nonexistent", domain="gmail.com")
+    
+    exist_payload = {
+        "email": non_existent_email
     }
-    response = requests.post(url, json=payload)
-    assert response.status_code == 200
+    exist_response = requests.post(exist_url, json=exist_payload)
+    assert exist_response.status_code == 200
 
-    data = response.json()
+    data = exist_response.json()
     assert "exist" in data
     assert data["exist"] is False

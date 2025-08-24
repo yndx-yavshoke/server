@@ -15,7 +15,20 @@ node_modules
 .vscode/
 
 # Testing
-coverage
+coverage/
+test-results/
+allure-results/
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.pytest_cache/
+*/.idea/
+.idea/
 
 # Turbo
 .turbo

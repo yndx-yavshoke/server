@@ -1,12 +1,11 @@
 import requests
-import uuid
 import random
-import string
+from test_api.utils.data_generator import generate_unique_email
+from test_api.utils.URL import register_url
 
-#тестирование граничного значения 0
+# Тестирование граничного значения 0
 def test_zero_number():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"user_{uuid.uuid4().hex[:8]}@example.com"
+    unique_email = generate_unique_email()
     register_payload = {
         "email": unique_email,
         "password": "TestPassword123",
@@ -15,11 +14,9 @@ def test_zero_number():
     register_response = requests.post(register_url, json=register_payload)
     assert register_response.status_code == 200
 
-
-#тестирование граничного значения 99
+# Тестирование граничного значения 99
 def test_ninenine_number():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"user_{uuid.uuid4().hex[:8]}@example.com"
+    unique_email = generate_unique_email()
     register_payload = {
         "email": unique_email,
         "password": "TestPassword123",
@@ -28,10 +25,9 @@ def test_ninenine_number():
     register_response = requests.post(register_url, json=register_payload)
     assert register_response.status_code == 200   
 
-#тестирование граничного значения >99
+# Тестирование граничного значения >99
 def test_toobig_number():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"user_{uuid.uuid4().hex[:8]}@example.com"
+    unique_email = generate_unique_email()
     register_payload = {
         "email": unique_email,
         "password": "TestPassword123",
@@ -40,10 +36,9 @@ def test_toobig_number():
     register_response = requests.post(register_url, json=register_payload)
     assert register_response.status_code == 422
 
-#тестирование отрицательного возраста
+# Тестирование отрицательного возраста
 def test_negative_number():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"user_{uuid.uuid4().hex[:8]}@example.com"
+    unique_email = generate_unique_email()
     register_payload = {
         "email": unique_email,
         "password": "TestPassword123",
@@ -52,10 +47,9 @@ def test_negative_number():
     register_response = requests.post(register_url, json=register_payload)
     assert register_response.status_code == 422
 
-#тестирование пустого возраста
+# Тестирование пустого возраста
 def test_null_number():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"user_{uuid.uuid4().hex[:8]}@example.com"
+    unique_email = generate_unique_email()
     register_payload = {
         "email": unique_email,
         "password": "TestPassword123",

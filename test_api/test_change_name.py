@@ -1,29 +1,30 @@
 import requests
-import uuid
 import random
-import string
+from test_api.utils.data_generator import generate_unique_email, generate_random_string
+from test_api.utils.URL import register_url, login_url, name_url
 
+# Успешная смена имени
 def test_change_user_name_success():
-    register_url = "http://localhost:3000/auth/register"
-    unique_email = f"user_{uuid.uuid4().hex[:8]}@gmail.com"
+
+    unique_email = generate_unique_email(prefix="user", domain="gmail.com")
+    password = generate_random_string(10)  
+    
     register_payload = {
         "email": unique_email,
-        "password": "1234567",
+        "password": password,
         "age": random.randint(0, 99)
     }
     register_response = requests.post(register_url, json=register_payload)
     assert register_response.status_code in [200, 201]
 
-    login_url = "http://localhost:3000/auth/login"
     login_response = requests.post(login_url, json={
         "email": unique_email,
-        "password": "1234567"
+        "password": password
     })
     assert login_response.status_code == 200
 
     token = login_response.json().get("token")
 
-    name_url = "http://localhost:3000/user/name"
     new_name = {"name": "paupau"}
     headers = {"Authorization": f"Bearer {token}"}
     response = requests.patch(name_url, json=new_name, headers=headers)
